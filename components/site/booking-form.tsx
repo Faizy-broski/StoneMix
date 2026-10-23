@@ -4,7 +4,7 @@ import { useActionState } from "react"
 import { ArrowUpRight } from "lucide-react"
 
 import { submitBooking, type BookingState } from "@/app/actions/booking"
-import { SERVICES } from "@/lib/site"
+import { BOOKING_SERVICES } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 // Desktop sizes are in design px: the parent sets `--spacing: var(--u)` at lg.
@@ -111,7 +111,7 @@ export function BookingForm({ className }: { className?: string }) {
             <option value="" disabled>
               Select Service
             </option>
-            {SERVICES.map(({ title }) => (
+            {BOOKING_SERVICES.map((title) => (
               <option key={title} value={title} className="text-ink">
                 {title}
               </option>

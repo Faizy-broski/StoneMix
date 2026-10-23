@@ -4,7 +4,7 @@ import nodemailer from "nodemailer"
 import { z } from "zod"
 
 import { customerEmail, ownerEmail } from "@/lib/email"
-import { SERVICES } from "@/lib/site"
+import { BOOKING_SERVICES } from "@/lib/site"
 
 export type BookingState = {
   status: "idle" | "success" | "error"
@@ -21,7 +21,7 @@ const schema = z.object({
     .trim()
     .max(30)
     .regex(/^[+\d\s()-]*$/, "Please enter a valid phone number"),
-  service: z.string().refine((v) => SERVICES.some((s) => s.title === v), "Please select a service"),
+  service: z.string().refine((v) => BOOKING_SERVICES.includes(v), "Please select a service"),
   message: z.string().trim().max(2000),
 })
 

@@ -73,6 +73,9 @@ export const SERVICES = [
   { title: "Supply & Delivery", tags: ["Timed", "Tracked", "Reliable"], image: asset("/images/s4.svg") },
 ] as const
 
+// Booking form choices: every service plus a catch-all.
+export const BOOKING_SERVICES: readonly string[] = [...SERVICES.map((s) => s.title), "Others"]
+
 /*
  * Material lab callouts, in design px (1440 frame). `label` is the top-left of
  * the "/ 0N" tag, `line` is [start x, elbow x, y] of the rule, and the rule
