@@ -93,7 +93,7 @@ export function OutcomesSection() {
 
       <div className="flex flex-col gap-10 px-4 py-16 sm:px-8 lg:relative lg:mx-auto lg:block lg:h-2242 lg:max-w-1440 lg:p-0 lg:*:absolute">
         <Reveal as="p" from="left" className="text-[13px] leading-none tracking-[0.092em] uppercase lg:top-112.5 lg:left-110.5 lg:text-[length:max(12px,calc(var(--u)*14))]">
-          04 - Outcomes
+          Outcomes
         </Reveal>
 
         <RevealLines

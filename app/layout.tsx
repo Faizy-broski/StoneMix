@@ -3,6 +3,7 @@ import { Geist_Mono, Inter } from "next/font/google";
 import Script from "next/script";
 import { MotionProvider } from "@/components/motion/reveal";
 import { StickyContact } from "@/components/site/sticky-contact";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Static weights (not the variable font): the variable build has overlapping
@@ -19,9 +20,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Stonemix — Built from the ground up",
+  metadataBase: new URL(SITE_URL),
+  title: "Stonemix — Volumetric Concrete Mixed On Site | Surrey & SW London",
   description:
-    "Concrete engineered for the way you build. Ready-mix concrete supply and pumping since 2011.",
+    "Concrete mixed fresh on site by volume, concrete pumping and screed across Surrey and south-west London since 2011. Free quotes: 07865 395111.",
+  alternates: { canonical: "/" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

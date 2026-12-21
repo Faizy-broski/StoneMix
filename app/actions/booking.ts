@@ -23,6 +23,8 @@ const schema = z.object({
     .regex(/^[+\d\s()-]*$/, "Please enter a valid phone number"),
   service: z.string().refine((v) => BOOKING_SERVICES.includes(v), "Please select a service"),
   message: z.string().trim().max(2000),
+  // Which page the form was sent from, e.g. "Area: Weybridge".
+  source: z.string().trim().max(100).catch(""),
 })
 
 function createTransport() {
@@ -40,7 +42,7 @@ function createTransport() {
 
 export async function submitBooking(_prev: BookingState, formData: FormData): Promise<BookingState> {
   const raw = Object.fromEntries(
-    ["name", "email", "phone", "service", "message"].map((k) => [k, String(formData.get(k) ?? "")])
+    ["name", "email", "phone", "service", "message", "source"].map((k) => [k, String(formData.get(k) ?? "")])
   )
 
   // Honeypot: bots fill the hidden field. Pretend success and drop the request.
@@ -62,7 +64,7 @@ export async function submitBooking(_prev: BookingState, formData: FormData): Pr
     return { status: "error", message: "We couldn't send your request right now. Please call us instead.", values: raw }
   }
 
-  const { name, email, service } = parsed.data
+  const { name, email, service, source } = parsed.data
   const from = process.env.SMTP_FROM || process.env.SMTP_USER!
   const to = process.env.SMTP_TO || process.env.SMTP_USER!
 
@@ -71,7 +73,7 @@ export async function submitBooking(_prev: BookingState, formData: FormData): Pr
       from,
       to,
       replyTo: { name, address: email },
-      subject: `New quote request: ${service} — ${name}`,
+      subject: `New quote request: ${service} — ${name}${source ? ` (${source})` : ""}`,
       ...ownerEmail(parsed.data),
     })
 
@@ -81,7 +83,7 @@ export async function submitBooking(_prev: BookingState, formData: FormData): Pr
         from,
         to: email,
         replyTo: to,
-        subject: "We've received your request — StoneMix",
+        subject: `We've received your quote request — Stonemix`,
         ...customerEmail(parsed.data),
       })
       .catch((err) => console.error("[booking] confirmation email failed:", err))

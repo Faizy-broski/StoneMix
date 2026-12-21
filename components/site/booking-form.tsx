@@ -1,7 +1,7 @@
 "use client"
 
 import { useActionState } from "react"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, ChevronDown } from "lucide-react"
 
 import { submitBooking, type BookingState } from "@/app/actions/booking"
 import { BOOKING_SERVICES } from "@/lib/site"
@@ -22,24 +22,34 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   )
 }
 
-export function BookingForm({ className }: { className?: string }) {
+export type BookingFormProps = {
+  className?: string
+  /** Service preselected in the dropdown (a `SERVICES` title). */
+  defaultService?: string
+  /** Where the lead came from, e.g. "Area: Weybridge"; sent with the request. */
+  source?: string
+  /** Anchor id for "Get a quote" links. Only one form per page should have it. */
+  id?: string
+}
+
+export function BookingForm({ className, defaultService, source = "Home page", id = "contact" }: BookingFormProps) {
   const [state, action, pending] = useActionState(submitBooking, INITIAL)
   const errors = state.fieldErrors ?? {}
   const values = state.values ?? {}
 
   return (
     <div
-      id="contact"
+      id={id}
       className={cn(
-        "rounded-xl bg-white p-6 text-ink shadow-[0_24px_60px_-20px_rgb(0_0_0/0.45)] lg:rounded-[calc(var(--u)*14)] lg:p-31",
+        "scroll-mt-32 rounded-xl bg-white p-6 text-ink shadow-[0_24px_60px_-20px_rgb(0_0_0/0.45)] lg:rounded-[calc(var(--u)*14)] lg:p-31",
         className
       )}
     >
       <h2 className="text-[28px] leading-tight font-bold tracking-[-0.02em] text-navy lg:text-[length:calc(var(--u)*32)]">
-        Book a Service
+        Get a Free Quote
       </h2>
       <p className="mt-2 text-[15px] text-ink/80 lg:mt-8 lg:text-[length:max(13px,calc(var(--u)*15))]">
-        Tell us what service you&apos;re experiencing.
+        Tell us about your pour and we&apos;ll get back to you with a price.
       </p>
 
       {state.status === "success" ? (
@@ -59,6 +69,7 @@ export function BookingForm({ className }: { className?: string }) {
             aria-hidden
             className="absolute -left-[9999px] h-0 w-0 opacity-0"
           />
+          <input type="hidden" name="source" value={source} />
           {state.message && (
             <p role="alert" className="col-span-2 rounded-lg bg-red-50 p-3 text-[14px] text-red-700">
               {state.message}
@@ -97,26 +108,33 @@ export function BookingForm({ className }: { className?: string }) {
             className={cn(FIELD, "col-span-2 h-12 sm:col-span-1 lg:h-47")}
           />
           <FieldError id="email-error" message={errors.email ?? errors.phone} />
-          <select
-            name="service"
-            required
-            defaultValue={values.service ?? ""}
-            aria-invalid={errors.service ? true : undefined}
-            aria-label="Service"
-            className={cn(
-              FIELD,
-              "col-span-2 h-12 appearance-none invalid:text-[#8b97a3] lg:h-47"
-            )}
-          >
-            <option value="" disabled>
-              Select Service
-            </option>
-            {BOOKING_SERVICES.map((title) => (
-              <option key={title} value={title} className="text-ink">
-                {title}
+          <div className="relative col-span-2">
+            <select
+              name="service"
+              required
+              defaultValue={values.service ?? defaultService ?? ""}
+              aria-invalid={errors.service ? true : undefined}
+              aria-label="Service"
+              className={cn(
+                FIELD,
+                "h-12 cursor-pointer appearance-none pr-11 invalid:text-[#8b97a3] lg:h-47 lg:pr-42"
+              )}
+            >
+              <option value="" disabled>
+                Select Service
               </option>
-            ))}
-          </select>
+              {BOOKING_SERVICES.map((title) => (
+                <option key={title} value={title} className="text-ink">
+                  {title}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              aria-hidden
+              strokeWidth={2}
+              className="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 text-[#5b6875] lg:right-15 lg:size-18"
+            />
+          </div>
           <FieldError id="service-error" message={errors.service} />
           <textarea
             name="message"

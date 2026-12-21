@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 
-import { ASSETS, CONTACT, QUICK_LINKS, SERVICES } from "@/lib/site"
+import { ASSETS, CONTACT, QUICK_LINKS, SERVICES, TSN } from "@/lib/site"
 import { Reveal, RevealLines, RevealText } from "@/components/motion/reveal"
 import { CtaLink } from "./cta-link"
 import { FacebookIcon, InstagramIcon, TwitterIcon, YoutubeIcon } from "./social-icons"
@@ -16,8 +16,8 @@ const SOCIALS = [
 const heading =
   "text-base font-semibold lg:text-[length:max(15px,calc(var(--u)*18))]"
 const list =
-  "mt-5 flex flex-col gap-3 text-sm text-white/85 lg:mt-30 lg:gap-20 lg:text-[length:max(12px,calc(var(--u)*14))]"
-const link = "transition-colors hover:text-white"
+  "mt-5 flex flex-col gap-3 text-sm text-white lg:mt-30 lg:gap-20 lg:text-[length:max(12px,calc(var(--u)*14))]"
+const link = "transition-colors hover:text-accent-red"
 
 /*
  * Desktop (lg) sizes are design px of the 1440 frame.
@@ -42,10 +42,10 @@ export function SiteFooter() {
         />
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,transparent_55%,rgb(0_0_0/0.55))]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(8_22_38/0.35)_0%,rgb(8_22_38/0.55)_35%,rgb(8_22_38/0.86)_60%,rgb(8_22_38/0.94)_100%)]"
         />
 
-        <div className="px-5 pt-16 sm:px-8 lg:mx-auto lg:max-w-1440 lg:px-82 lg:pt-120">
+        <div className="px-5 pt-16 [text-shadow:0_1px_10px_rgb(0_0_0/0.45)] sm:px-8 lg:mx-auto lg:max-w-1440 lg:px-82 lg:pt-120">
           <Reveal as="p" from="left" className="text-[11px] leading-none tracking-[0.1em] uppercase lg:text-[length:max(11px,calc(var(--u)*13))]">
             Start a project / Contact
           </Reveal>
@@ -68,12 +68,11 @@ export function SiteFooter() {
           <Reveal from="left" delay={0.3} className="mt-7 flex flex-wrap gap-2.5 lg:mt-36 lg:gap-12">
             <CtaLink href="#contact">Get a quote</CtaLink>
             <CtaLink
-              href="#services"
+              href={CONTACT.phoneHref}
               variant="outline"
-              arrow="down"
               className="bg-white/10 backdrop-blur-sm"
             >
-              Explore Stonemix
+              Call {CONTACT.phone}
             </CtaLink>
           </Reveal>
 
@@ -121,8 +120,8 @@ export function SiteFooter() {
               <h3 className={heading}>Services</h3>
               <ul className={list}>
                 {SERVICES.map((service) => (
-                  <li key={service.title}>
-                    <Link href="#services" className={link}>
+                  <li key={service.slug}>
+                    <Link href={`/services/${service.slug}`} className={link}>
                       {service.title}
                     </Link>
                   </li>
@@ -134,8 +133,8 @@ export function SiteFooter() {
               <h3 className={heading}>Contact Us</h3>
               <dl className={list}>
                 <div>
-                  <dt className="font-semibold text-white">Address:</dt>
-                  <dd className="mt-1">{CONTACT.address}</dd>
+                  <dt className="font-semibold text-white">Based in:</dt>
+                  <dd className="mt-1">Shepperton, Surrey TW17</dd>
                 </div>
                 <div>
                   <dt className="font-semibold text-white">Email:</dt>
@@ -153,14 +152,38 @@ export function SiteFooter() {
                     </a>
                   </dd>
                 </div>
+                <div>
+                  <dt className="font-semibold text-white">WhatsApp:</dt>
+                  <dd className="mt-1">
+                    <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className={link}>
+                      Message {CONTACT.phone}
+                    </a>
+                  </dd>
+                </div>
               </dl>
             </Reveal>
           </div>
 
-          <Reveal from="up" className="mt-14 flex flex-col gap-2 border-t border-white/20 pt-5 text-[10px] tracking-[0.08em] uppercase sm:flex-row sm:justify-between lg:mt-90 lg:pt-22 lg:text-[length:max(9px,calc(var(--u)*11))]">
+          <Reveal from="up" className="mt-14 flex flex-col gap-x-8 gap-y-2 border-t border-white/25 pt-5 sm:flex-wrap text-[10px] tracking-[0.08em] uppercase sm:flex-row sm:justify-between lg:mt-90 lg:pt-22 lg:text-[length:max(9px,calc(var(--u)*11))]">
             <p>Concrete supply &amp; pumping</p>
             <p>Built from the ground up</p>
-            <p>&copy; {new Date().getFullYear()} Stonemix</p>
+            <p className="normal-case tracking-normal">
+              Designed &amp; Developed with{" "}
+              <span role="img" aria-label="love">
+                ❤️
+              </span>{" "}
+              by{" "}
+              <a
+                href={TSN.href}
+                target="_blank"
+                rel="noopener"
+                title={TSN.title}
+                className="font-bold tracking-[0.14em] underline underline-offset-2 transition-colors hover:text-accent-red"
+              >
+                {TSN.label}
+              </a>{" "}
+              &copy; {new Date().getFullYear()} Stonemix. All rights reserved.
+            </p>
           </Reveal>
         </div>
 

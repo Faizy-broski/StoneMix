@@ -2,6 +2,7 @@ import { ArrowDownRight } from "lucide-react"
 
 import { Reveal, RevealLines } from "@/components/motion/reveal"
 import { MATERIALS, TRUCK_PARTS } from "@/lib/site"
+import { TruckCallouts } from "./truck-callouts"
 import { TruckFigure } from "./truck-figure"
 
 // Rings drawn behind the truck, in design px. Only their upper halves show.
@@ -26,7 +27,7 @@ export function MaterialLabSection() {
     >
       <div className="flex flex-col px-4 py-16 sm:px-8 lg:relative lg:mx-auto lg:block lg:h-1000 lg:max-w-1440 lg:p-0 lg:*:absolute">
         <Reveal as="p" from="left" className="text-[13px] leading-none tracking-[0.092em] uppercase lg:top-36.75 lg:left-93.5 lg:text-[length:max(12px,calc(var(--u)*14))]">
-          03 - Material lab
+          Material lab
         </Reveal>
 
         <RevealLines
@@ -50,15 +51,18 @@ export function MaterialLabSection() {
               </clipPath>
             ))}
           </defs>
+          {/* The rings turn slowly (alternate directions); the clip stays put. */}
           {RINGS.map((ring, i) => (
-            <circle
-              key={i}
-              cx={ring.cx}
-              cy={ring.cy}
-              r={ring.r}
-              clipPath={`url(#lab-ring-${i})`}
-              className={ring.className}
-            />
+            <g key={i} clipPath={`url(#lab-ring-${i})`}>
+              <circle
+                cx={ring.cx}
+                cy={ring.cy}
+                r={ring.r}
+                strokeDasharray={i === 1 ? "6 10" : "2 6"}
+                style={{ transformOrigin: `${ring.cx}px ${ring.cy}px`, transformBox: "view-box" }}
+                className={`${ring.className} ${i % 2 ? "animate-[spin_50s_linear_infinite_reverse]" : "animate-[spin_70s_linear_infinite]"} motion-reduce:animate-none`}
+              />
+            </g>
           ))}
         </svg>
 
@@ -66,33 +70,12 @@ export function MaterialLabSection() {
           from="right"
           zoom
           duration={1.2}
-          className="-mx-[12%] mt-6 w-[124%] lg:top-360 lg:left-234.5 lg:mx-0 lg:mt-0 lg:w-1034"
+          className="-mx-[12%] -mt-[16%] -mb-[18%] w-[124%] lg:top-360 lg:left-234.5 lg:mx-0 lg:mt-0 lg:mb-0 lg:w-1034"
         >
           <TruckFigure />
         </Reveal>
 
-        <svg
-          aria-hidden
-          viewBox="0 0 1440 1000"
-          fill="none"
-          className="hidden lg:inset-0 lg:block lg:size-full"
-        >
-          {TRUCK_PARTS.map(({ line, dot }) => (
-            <g key={dot.join()}>
-              <polyline
-                points={`${line[0]},${line[2]} ${line[1]},${line[2]} ${dot[0]},${dot[1]}`}
-                className="stroke-graphite/35"
-              />
-              <rect
-                x={dot[0] - 1.65}
-                y={dot[1] - 1.65}
-                width="3.3"
-                height="3.3"
-                className="fill-graphite/45"
-              />
-            </g>
-          ))}
-        </svg>
+        <TruckCallouts />
 
         <ul className="grid grid-cols-2 gap-x-4 gap-y-6 lg:contents">
           {TRUCK_PARTS.map((part, i) => (

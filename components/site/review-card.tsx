@@ -1,74 +1,77 @@
 "use client"
 
-import { Star } from "lucide-react"
-import { useState } from "react"
+import { useLayoutEffect, useRef, useState } from "react"
 
-import type { REVIEWS } from "@/lib/site"
+import type { Review } from "@/lib/site"
 import { cn } from "@/lib/utils"
+import { GoogleG, Stars, VerifiedBadge } from "./google-marks"
 
-type Review = (typeof REVIEWS)[number]
-
-const initials = (name: string) =>
-  name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
+// Google-style avatar colours, picked from the name so each person keeps theirs.
+const AVATAR = ["#5e35b1", "#004d40", "#455a64", "#ef6c00", "#3949ab", "#c2185b", "#558b2f", "#0277bd"]
+const avatarColour = (name: string) =>
+  AVATAR[[...name].reduce((sum, c) => sum + c.charCodeAt(0), 0) % AVATAR.length]
 
 export function ReviewCard({ review }: { review: Review }) {
   const [expanded, setExpanded] = useState(false)
+  const [clamped, setClamped] = useState(false)
+  const text = useRef<HTMLParagraphElement>(null)
+
+  // Only offer "Read more" when the text is actually cut off.
+  useLayoutEffect(() => {
+    const el = text.current
+    if (el) setClamped(el.scrollHeight > el.clientHeight + 1)
+  }, [review.body])
 
   return (
-    <figure className="flex h-full flex-col rounded-2xl bg-white p-5 shadow-[0_2px_16px_rgb(0_0_0/0.06)] lg:rounded-[calc(var(--u)*16)] lg:p-[calc(var(--u)*22)]">
-      <div
-        role="img"
-        aria-label="Rated 5 out of 5"
-        className="flex gap-0.5 text-[#f5a524]"
-      >
-        {Array.from({ length: 5 }, (_, i) => (
-          <Star
-            key={i}
-            aria-hidden
-            className="size-3.5 fill-current stroke-none lg:size-[max(12px,calc(var(--u)*14))]"
-          />
-        ))}
+    <figure
+      className={cn(
+        "flex h-full flex-col rounded-xl bg-[#f7f7f7] px-6 pt-6 pb-7 shadow-[0_1px_2px_rgb(0_0_0/0.04)]",
+        review.placeholder && "outline-2 -outline-offset-2 outline-dashed outline-accent-red/50"
+      )}
+    >
+      <figcaption className="flex items-start gap-4">
+        <span
+          aria-hidden
+          style={{ backgroundColor: avatarColour(review.name) }}
+          className="grid size-12.5 shrink-0 place-items-center rounded-full text-[22px] text-white"
+        >
+          {review.name.trim()[0]?.toUpperCase()}
+        </span>
+        <span className="min-w-0 flex-1 pt-0.5">
+          <span className="block text-[17px] leading-6 font-semibold break-words text-black">{review.name}</span>
+          {(review.when || review.location) && (
+            <span className="block truncate text-[15px] leading-6 text-[#6b6b6b]">
+              {[review.when, review.location].filter(Boolean).join(" · ")}
+            </span>
+          )}
+        </span>
+        {review.source === "google" && <GoogleG className="size-6.5 shrink-0" />}
+      </figcaption>
+
+      <div className="mt-4 flex items-center gap-1.5 text-[23px] leading-none">
+        <Stars rating={review.rating} />
+        {review.source === "google" && <VerifiedBadge className="text-[20px]" />}
       </div>
 
-      <blockquote className="mt-3 lg:mt-[calc(var(--u)*12)]">
+      <blockquote className="mt-3">
         <p
-          className={cn(
-            "text-sm leading-[1.6] text-graphite lg:text-[length:max(13px,calc(var(--u)*15))]",
-            !expanded && "line-clamp-4"
-          )}
+          ref={text}
+          className={cn("text-[17px] leading-[1.6] text-[#111]", !expanded && "line-clamp-4")}
         >
           {review.body}
         </p>
       </blockquote>
 
-      <button
-        type="button"
-        aria-expanded={expanded}
-        onClick={() => setExpanded((v) => !v)}
-        className="mt-3 self-start text-xs text-graphite/70 transition-colors hover:text-graphite lg:mt-[calc(var(--u)*12)] lg:text-[length:max(11px,calc(var(--u)*12))]"
-      >
-        {expanded ? "Read Less" : "Read More"}
-      </button>
-
-      <figcaption className="mt-auto flex items-center gap-3 pt-6 lg:pt-[calc(var(--u)*28)]">
-        <span
-          aria-hidden
-          className="grid size-9 shrink-0 place-items-center rounded-full bg-stone/30 text-xs font-semibold text-graphite lg:size-[calc(var(--u)*36)] lg:text-[length:max(11px,calc(var(--u)*12))]"
+      {(clamped || expanded) && (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((v) => !v)}
+          className="mt-3 self-start text-[15px] text-[#6b6b6b] transition-colors hover:text-black"
         >
-          {initials(review.name)}
-        </span>
-        <span className="flex flex-col gap-1">
-          <span className="text-sm leading-none font-semibold text-graphite lg:text-[length:max(12px,calc(var(--u)*13))]">
-            {review.name}
-          </span>
-          <span className="text-[9px] leading-none tracking-[0.12em] text-graphite/60 uppercase lg:text-[length:max(8px,calc(var(--u)*9))]">
-            {review.role}
-          </span>
-        </span>
-      </figcaption>
+          {expanded ? "Hide" : "Read more"}
+        </button>
+      )}
     </figure>
   )
 }

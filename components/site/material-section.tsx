@@ -43,7 +43,7 @@ export function MaterialSection() {
 
       <div className="flex flex-col gap-10 px-4 py-16 sm:px-8 lg:relative lg:mx-auto lg:block lg:h-843 lg:max-w-1440 lg:p-0 lg:*:absolute">
         <Reveal as="p" from="left" className="text-[13px] leading-none tracking-[0.092em] uppercase lg:top-67.5 lg:left-92 lg:text-[length:max(12px,calc(var(--u)*14))]">
-          01 - The material
+          The material
         </Reveal>
 
         <Reveal from="left" zoom duration={1.1} className="relative aspect-[630.4/548] overflow-hidden rounded-[10px] bg-graphite lg:top-127 lg:left-90 lg:w-630.5 lg:rounded-[calc(var(--u)*10)]">

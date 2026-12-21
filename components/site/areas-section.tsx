@@ -1,84 +1,78 @@
+import Link from "next/link"
 import { MapPin } from "lucide-react"
 
-import { Reveal, RevealLines, RevealText } from "@/components/motion/reveal"
-import { AREAS } from "@/lib/site"
+import { Reveal } from "@/components/motion/reveal"
+import { ScrambleText } from "@/components/motion/text-effects"
+import { AREA_TIERS, AREAS } from "@/lib/site"
 
-// OpenStreetMap's keyless embed, framed on the UK and the near continent.
+// OpenStreetMap's keyless embed, framed on Shepperton and the 15-mile radius.
 const MAP_SRC =
-  "https://www.openstreetmap.org/export/embed.html?bbox=-12%2C47%2C22%2C62&layer=mapnik"
+  "https://www.openstreetmap.org/export/embed.html?bbox=-0.62%2C51.33%2C-0.20%2C51.47&layer=mapnik&marker=51.3905%2C-0.4482"
 
-/*
- * Desktop (lg) sizes are design px of the 1440 frame.
- * `--spacing: var(--u)` makes every spacing utility one design px (see hero).
- */
-export function AreasSection() {
+const TIERS = ([1, 2, 3] as const).map((tier) => ({
+  tier,
+  label: AREA_TIERS[tier],
+  areas: AREAS.filter((area) => area.tier === tier),
+}))
+
+/** Map plus every area we cover, grouped by distance, each linking to its page. */
+export function AreasSection({ title = "Areas we cover" }: { title?: string }) {
   return (
-    <section
-      id="areas"
-      aria-labelledby="areas-title"
-      className="bg-[#f6f5f2] text-graphite lg:[--spacing:var(--u)]"
-    >
-      <div className="flex flex-col gap-12 px-4 py-16 sm:px-8 lg:mx-auto lg:grid lg:max-w-1440 lg:grid-cols-[1fr_calc(var(--u)*590)] lg:items-center lg:gap-80 lg:px-100 lg:py-100">
-        <div>
-          <Reveal as="p" from="left" className="text-[13px] leading-none tracking-[0.092em] uppercase lg:text-[length:max(12px,calc(var(--u)*14))]">
-            08 - Get in touch
-          </Reveal>
-
-          <RevealLines
-            id="areas-title"
-            className="mt-4 text-[13vw] leading-[0.92] font-semibold tracking-[-0.05em] uppercase lg:mt-14 lg:text-[length:calc(var(--u)*100)]"
-          >
-            <span className="block">Areas we</span>
-            <span className="block text-stone">cover.</span>
-          </RevealLines>
-
-          <RevealText className="mt-6 text-sm leading-[1.6] text-graphite/80 lg:mt-36 lg:text-[length:max(13px,calc(var(--u)*16))]">
-            Stonemix provide support across the local area.
-          </RevealText>
-
-          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-28 lg:max-w-560 lg:gap-x-12 lg:gap-y-14">
-            {AREAS.map((area, i) => (
-              <Reveal
-                as="li"
-                key={area}
-                from="left"
-                delay={0.2 + i * 0.1}
-                className="flex items-center gap-2.5 rounded-lg border-l-2 border-graphite/70 bg-white px-4 py-3 text-xs font-semibold shadow-[0_6px_18px_rgb(0_0_0/0.06)] lg:gap-14 lg:rounded-[calc(var(--u)*8)] lg:px-20 lg:py-16 lg:text-[length:max(11px,calc(var(--u)*13))]"
-              >
-                <MapPin
-                  aria-hidden
-                  className="size-3.5 shrink-0 stroke-[2.25] lg:size-[max(12px,calc(var(--u)*15))]"
-                />
-                {area}
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-
-        <Reveal from="right" zoom duration={1.1} className="relative isolate aspect-[590/440] overflow-hidden rounded-2xl bg-[#aad3df] lg:rounded-[calc(var(--u)*20)]">
-          {/* Decorative: blurred, non-interactive and skipped by keyboard and screen readers. */}
+    <section id="areas" aria-labelledby="areas-title" className="bg-white text-graphite">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:items-center lg:py-24">
+        <Reveal from="left" zoom duration={1.1} className="relative isolate aspect-[4/5] overflow-hidden rounded-3xl bg-[#aad3df] shadow-[0_24px_60px_-30px_rgb(15_48_80/0.6)] sm:aspect-[4/3] lg:aspect-[4/5]">
           <iframe
             src={MAP_SRC}
-            title="Map of the area Stonemix covers"
+            title="Map of the area Stonemix covers around Shepperton"
             aria-hidden
             tabIndex={-1}
             loading="lazy"
-            className="pointer-events-none absolute -inset-8 -z-20 size-[calc(100%+4rem)] scale-110 blur-[6px]"
+            className="pointer-events-none absolute inset-0 -z-10 size-full saturate-[0.8]"
           />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[#2f6f7a]/25" />
-
-          <div className="flex h-full flex-col items-center justify-center px-6 text-center text-white">
-            <span className="grid size-12 place-items-center rounded-full bg-navy shadow-lg lg:size-[calc(var(--u)*62)]">
-              <MapPin aria-hidden className="size-5 lg:size-[calc(var(--u)*24)]" />
+          <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl bg-navy/95 p-4 text-white shadow-lg">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-red">
+              <MapPin aria-hidden className="size-5" />
             </span>
-            <h3 className="mt-4 text-2xl font-semibold tracking-[-0.01em] drop-shadow-sm lg:mt-20 lg:text-[length:calc(var(--u)*30)]">
-              Local Coverage
-            </h3>
-            <p className="mt-1 max-w-[18rem] text-sm leading-[1.35] drop-shadow-sm lg:mt-6 lg:max-w-[calc(var(--u)*230)] lg:text-[length:max(12px,calc(var(--u)*15))]">
-              Homes and businesses across the surrounding area
+            <p className="text-sm leading-snug">
+              <strong className="block text-base">Based in Shepperton, TW17</strong>
+              Covering Surrey, Middlesex and south-west London.
             </p>
           </div>
         </Reveal>
+
+        <div>
+          <ScrambleText
+            id="areas-title"
+            className="text-4xl leading-none font-extrabold tracking-[-0.02em] text-navy uppercase sm:text-5xl"
+          >
+            {title}
+          </ScrambleText>
+          <Reveal as="p" from="right" delay={0.1} className="mt-4 max-w-xl text-[15px] leading-[1.6] text-graphite/75">
+            Volumetric concrete and pumping within around 15 miles of our Shepperton base.
+            Don&rsquo;t see your town? Call us. If we can reach you, we will.
+          </Reveal>
+
+          <div className="mt-10 grid gap-8 sm:grid-cols-3">
+            {TIERS.map(({ tier, label, areas }, col) => (
+              <Reveal key={tier} from="up" delay={0.15 + col * 0.1}>
+                <h3 className="text-xs font-semibold tracking-[0.1em] text-graphite/60 uppercase">{label}</h3>
+                <ul className="mt-4 flex flex-col gap-3">
+                  {areas.map((area) => (
+                    <li key={area.slug}>
+                      <Link
+                        href={`/areas/${area.slug}`}
+                        className="group inline-flex items-center gap-2.5 text-[15px] font-medium text-accent-red transition-colors hover:text-navy"
+                      >
+                        <MapPin aria-hidden className="size-5 shrink-0 fill-navy stroke-white" strokeWidth={2} />
+                        <span className="group-hover:underline group-hover:underline-offset-4">{area.name}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )

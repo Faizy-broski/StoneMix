@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { MenuIcon } from "lucide-react"
+import { MenuIcon, Phone } from "lucide-react"
 
 import {
   Sheet,
@@ -10,8 +10,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { NAV_LINKS } from "@/lib/site"
+import { CONTACT, NAV_LINKS } from "@/lib/site"
 import { CtaLink } from "./cta-link"
+import { WhatsAppIcon } from "./social-icons"
 
 export function MobileMenu({ className }: { className?: string }) {
   const [open, setOpen] = useState(false)
@@ -36,9 +37,24 @@ export function MobileMenu({ className }: { className?: string }) {
             </li>
           ))}
         </ul>
-        <CtaLink href="#contact" className="mt-8 w-full">
+        <CtaLink href="/#contact" className="mt-8 w-full">
           Get a quote
         </CtaLink>
+        <div className="mt-6 flex flex-col gap-3 text-sm font-semibold text-navy">
+          <a href={CONTACT.phoneHref} className="inline-flex items-center gap-3">
+            <Phone aria-hidden className="size-4 fill-current stroke-none" />
+            Call {CONTACT.phone}
+          </a>
+          <a
+            href={CONTACT.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3"
+          >
+            <WhatsAppIcon className="size-4 text-[#25D366]" />
+            WhatsApp {CONTACT.phone}
+          </a>
+        </div>
       </SheetContent>
     </Sheet>
   )

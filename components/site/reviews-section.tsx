@@ -1,45 +1,75 @@
-import { Reveal, RevealLines } from "@/components/motion/reveal"
-import { REVIEWS } from "@/lib/site"
-import { ReviewCard } from "./review-card"
+import { Poppins } from "next/font/google"
+
+import { Reveal } from "@/components/motion/reveal"
+import { Typewriter } from "@/components/motion/text-effects"
+import { GOOGLE_PROFILE, REVIEWS } from "@/lib/site"
+import { cn } from "@/lib/utils"
+import { GoogleWordmark, Stars } from "./google-marks"
+import { ReviewsCarousel } from "./reviews-carousel"
 
 /*
- * Desktop (lg) sizes are design px of the 1440 frame.
- * `--spacing: var(--u)` makes every spacing utility one design px (see hero).
- * On small screens the cards become a horizontal scroll-snap row.
+ * Placeholder reviews (see REVIEWS in lib/site.ts) are only shown while
+ * developing. In production only real reviews render, and the section is
+ * left out entirely until there are some. The Google summary only shows once
+ * GOOGLE_PROFILE holds the real rating and count.
  */
+// The review-widget look (as on Google review embeds).
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"] })
+
+const VISIBLE = REVIEWS.filter((review) => !review.placeholder || process.env.NODE_ENV !== "production")
+
+const verdict = (rating: number) =>
+  rating >= 4.5 ? "Excellent" : rating >= 4 ? "Very good" : rating >= 3 ? "Good" : "Rated"
+
 export function ReviewsSection() {
+  if (VISIBLE.length === 0) return null
+  const { rating, count, url } = GOOGLE_PROFILE
+  const showSummary = rating > 0 && count > 0
+
   return (
-    <section
-      id="reviews"
-      aria-labelledby="reviews-title"
-      className="overflow-hidden bg-[#f6f5f2] text-graphite lg:[--spacing:var(--u)]"
-    >
-      <div className="px-4 py-16 sm:px-8 lg:mx-auto lg:max-w-1440 lg:px-110 lg:pt-100 lg:pb-140">
-        <Reveal as="p" from="up" className="text-center text-[13px] leading-none tracking-[0.092em] uppercase lg:text-[length:max(12px,calc(var(--u)*14))]">
-          06 - Reviews
+    <section id="reviews" aria-labelledby="reviews-title" className="bg-[#f2f2f2] text-graphite">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-8 lg:py-24">
+        <Reveal as="p" from="up" className="flex items-center justify-center gap-4 text-sm font-semibold tracking-[0.12em] text-navy uppercase">
+          <span aria-hidden className="h-px w-16 border-t border-dashed border-graphite/40 sm:w-40 lg:w-96" />
+          Testimonials
+          <span aria-hidden className="h-px w-16 border-t border-dashed border-graphite/40 sm:w-40 lg:w-96" />
         </Reveal>
-
-        <RevealLines
+        <Typewriter
+          as="h2"
           id="reviews-title"
-          className="mt-4 text-center text-[11vw] leading-none font-semibold tracking-[-0.04em] uppercase lg:mt-14 lg:text-[length:calc(var(--u)*100)]"
-        >
-          <span>What client&rsquo;s</span>{" "}
-          <span className="text-stone">says.</span>
-        </RevealLines>
+          delay={0.2}
+          text="What our customers say"
+          className="mt-5 block text-center text-4xl leading-none font-bold tracking-[-0.02em] text-navy uppercase sm:text-5xl"
+        />
 
-        <ul className="-mx-4 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 lg:mt-90 lg:gap-28 lg:pb-0">
-          {REVIEWS.map((review, i) => (
-            <Reveal
-              as="li"
-              key={i}
-              from={(["left", "up", "right"] as const)[i % 3]}
-              delay={i * 0.12}
-              className="w-[80%] shrink-0 snap-center sm:w-[60%] md:w-auto"
-            >
-              <ReviewCard review={review} />
+        <div
+          className={cn(
+            poppins.className,
+            showSummary ? "mt-14 grid items-center gap-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12" : "mt-14"
+          )}
+        >
+          {showSummary && (
+            <Reveal from="left" className="flex flex-col items-center text-center">
+              <p className="text-[30px] leading-none font-semibold text-black uppercase">{verdict(rating)}</p>
+              <Stars rating={rating} className="mt-4 text-[42px]" />
+              <p className="mt-2 text-[18px] text-black">
+                Based on <strong className="font-semibold">{count} reviews</strong>
+              </p>
+              {url ? (
+                <a href={url} target="_blank" rel="noopener" className="mt-2 transition-opacity hover:opacity-80">
+                  <GoogleWordmark />
+                  <span className="sr-only"> (see all reviews on Google)</span>
+                </a>
+              ) : (
+                <GoogleWordmark className="mt-2" />
+              )}
             </Reveal>
-          ))}
-        </ul>
+          )}
+
+          <Reveal from="right" delay={0.15} className="min-w-0">
+            <ReviewsCarousel reviews={VISIBLE} />
+          </Reveal>
+        </div>
       </div>
     </section>
   )

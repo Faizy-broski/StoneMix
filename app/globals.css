@@ -13,7 +13,15 @@
       transform: translateX(-50%);
     }
   }
-}
+
+  /* The typing cursor. */
+  --animate-blink: blink 1s steps(1) infinite;
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }}
 
 @theme inline {
   --color-background: var(--background);

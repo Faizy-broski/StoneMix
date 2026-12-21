@@ -4,7 +4,7 @@ import { Accordion } from "@base-ui/react/accordion"
 import { Plus } from "lucide-react"
 import Image from "next/image"
 
-import { ASSETS, FAQS } from "@/lib/site"
+import { ASSETS, FAQS, type Faq } from "@/lib/site"
 import { Reveal, RevealLines } from "@/components/motion/reveal"
 import { ParallaxLayer } from "./parallax-layer"
 
@@ -12,7 +12,7 @@ import { ParallaxLayer } from "./parallax-layer"
  * Desktop (lg) sizes are design px of the 1440 frame.
  * `--spacing: var(--u)` makes every spacing utility one design px (see hero).
  */
-export function FaqSection() {
+export function FaqSection({ faqs = FAQS }: { faqs?: readonly Faq[] }) {
   return (
     <section
       id="faq"
@@ -33,7 +33,7 @@ export function FaqSection() {
 
       <div className="px-4 py-16 sm:px-8 lg:mx-auto lg:max-w-1440 lg:px-0 lg:pt-100 lg:pb-160">
         <Reveal as="p" from="up" className="text-center text-[13px] leading-none tracking-[0.092em] uppercase lg:text-[length:max(12px,calc(var(--u)*14))]">
-          07 - Frequently asked questions
+          Frequently asked questions
         </Reveal>
 
         <RevealLines
@@ -48,7 +48,7 @@ export function FaqSection() {
           defaultValue={[0]}
           className="mx-auto mt-12 max-w-[44rem] border-b border-black/10 lg:mt-80 lg:max-w-1000"
         >
-          {FAQS.map((faq, i) => (
+          {faqs.map((faq, i) => (
             <Reveal key={faq.question} from={i % 2 ? "right" : "left"} delay={i * 0.08}>
             <Accordion.Item value={i} className="border-t border-black/10">
               <Accordion.Header>

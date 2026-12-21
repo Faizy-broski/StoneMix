@@ -19,12 +19,12 @@ export function WhySection() {
       <div className="flex flex-col gap-10 px-4 py-16 sm:px-8 lg:relative lg:mx-auto lg:block lg:h-867 lg:max-w-1440 lg:p-0 lg:*:absolute">
         {/* The truck, mirrored and faded to a grey watermark behind the copy. */}
         <Image
-          src={ASSETS.truck}
+          src={ASSETS.truckSide}
           alt=""
-          width={728}
-          height={560}
+          width={1600}
+          height={609}
           unoptimized
-          className="pointer-events-none -z-10 hidden -scale-x-100 opacity-5 grayscale lg:top-82 lg:left-601 lg:block lg:h-auto lg:w-1307.5 lg:max-w-none"
+          className="pointer-events-none -z-10 hidden -scale-x-100 opacity-5 grayscale lg:top-182 lg:left-601 lg:block lg:h-auto lg:w-1307.5 lg:max-w-none"
         />
 
         <Reveal from="left" zoom duration={1.1} className="lg:top-73 lg:left-80 lg:w-531.5">
@@ -37,7 +37,7 @@ export function WhySection() {
 
         <div className="lg:top-101 lg:left-654.5 lg:w-760">
           <Reveal as="p" from="right" className="text-[13px] leading-none tracking-[0.092em] uppercase lg:text-[length:max(12px,calc(var(--u)*14))]">
-            05 - Why choose Stonemix
+            Why choose Stonemix
           </Reveal>
 
           <RevealLines

@@ -6,7 +6,8 @@ import { Reveal, RevealLines } from "@/components/motion/reveal"
 import { ASSETS, SERVICES } from "@/lib/site"
 
 /*
- * Desktop (lg) positions are the coordinates of the 1440 × 1014 design frame
+ * Desktop (lg) positions are the coordinates of the 1440 × 1014 design frame,
+ * stretched to 1150 for a fifth row
  * (text is placed by where its glyphs land, not by its line box).
  * `--spacing: var(--u)` makes every spacing utility one design px (see hero).
  * Row children are placed relative to the row, which starts at x = 90.5.
@@ -27,9 +28,9 @@ export function ServicesSection() {
         className="pointer-events-none -z-10 object-cover"
       />
 
-      <div className="flex flex-col px-4 py-16 sm:px-8 lg:relative lg:mx-auto lg:block lg:h-1014 lg:max-w-1440 lg:p-0 lg:*:absolute">
+      <div className="flex flex-col px-4 py-16 sm:px-8 lg:relative lg:mx-auto lg:block lg:h-1150 lg:max-w-1440 lg:p-0 lg:*:absolute">
         <Reveal as="p" from="left" className="text-[13px] leading-none tracking-[0.092em] uppercase lg:top-92 lg:left-105 lg:text-[length:max(12px,calc(var(--u)*14))]">
-          02 - Services
+          Services
         </Reveal>
 
         <RevealLines
@@ -37,7 +38,7 @@ export function ServicesSection() {
           className="mt-6 text-[10vw] leading-[1.09] font-medium tracking-[-0.06em] uppercase lg:top-132 lg:left-96.5 lg:mt-0 lg:text-[length:calc(var(--u)*100)] lg:whitespace-nowrap"
         >
           <span className="block">One material.</span>
-          <span className="block text-[#8694a0]">Four ways to move it.</span>
+          <span className="block text-[#8694a0]">Mixed where you pour.</span>
         </RevealLines>
 
         <ul className="mt-10 lg:top-391 lg:left-90.5 lg:mt-0 lg:w-1255.5">
@@ -50,7 +51,7 @@ export function ServicesSection() {
               className="border-b border-white/15 last:border-b-0 lg:h-131.5"
             >
               <Link
-                href="#contact"
+                href={`/services/${service.slug}`}
                 className="group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-4 py-6 lg:block lg:size-full lg:p-0 lg:*:absolute"
               >
                 <span
@@ -66,7 +67,7 @@ export function ServicesSection() {
                   width={441}
                   height={86}
                   unoptimized
-                  className="col-span-2 h-auto w-full lg:top-31.5 lg:left-107.5 lg:w-440.25"
+                  className="col-span-2 aspect-441/86 h-auto w-full object-cover lg:top-31.5 lg:left-107.5 lg:w-440.25"
                 />
 
                 <span className="flex flex-col gap-2 lg:top-48 lg:left-586.5 lg:gap-0">

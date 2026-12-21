@@ -1,4 +1,5 @@
-import { Reveal, RevealLines, RevealText } from "@/components/motion/reveal"
+import { Reveal, RevealLines } from "@/components/motion/reveal"
+import { Typewriter } from "@/components/motion/text-effects"
 import { ASSETS } from "@/lib/site"
 import { BookingForm } from "./booking-form"
 import { CtaLink } from "./cta-link"
@@ -53,12 +54,13 @@ export function Hero() {
           <span className="block whitespace-nowrap">Ground up.</span>
         </RevealLines>
 
-        <RevealText
-          delay={0.5}
+        <Typewriter
+          as="p"
+          delay={0.8}
+          text="Concrete mixed fresh for "
+          words={["driveways.", "foundations.", "extensions.", "patios.", "site pours."]}
           className="mt-5 text-base leading-[1.3] font-medium text-white lg:top-560 lg:left-102 lg:text-[length:max(14px,calc(var(--u)*18))] lg:leading-24"
-        >
-          Concrete engineered for the way you build.
-        </RevealText>
+        />
 
         <Reveal
           from="left"
