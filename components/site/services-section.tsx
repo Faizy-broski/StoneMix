@@ -54,23 +54,31 @@ export function ServicesSection() {
                 href={`/services/${service.slug}`}
                 className="group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-4 py-6 lg:block lg:size-full lg:p-0 lg:*:absolute"
               >
+                {/* Red line that sweeps along the row's bottom border on hover. */}
                 <span
                   aria-hidden
-                  className="hidden text-[length:calc(var(--u)*104)] leading-none font-semibold text-white/10 lg:top-23 lg:left-0 lg:block"
+                  className="absolute -bottom-px left-0 h-0.5 w-full origin-left scale-x-0 bg-accent-red transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 lg:top-auto lg:h-[calc(var(--u)*2)]"
+                />
+
+                <span
+                  aria-hidden
+                  className="hidden text-[length:calc(var(--u)*104)] leading-none font-semibold text-white/10 transition-colors duration-500 group-hover:text-accent-red/45 lg:top-23 lg:left-0 lg:block"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
-                <Image
-                  src={service.image}
-                  alt=""
-                  width={441}
-                  height={86}
-                  unoptimized
-                  className="col-span-2 aspect-441/86 h-auto w-full object-cover lg:top-31.5 lg:left-107.5 lg:w-440.25"
-                />
+                <span className="col-span-2 block overflow-hidden rounded-[6px] lg:top-31.5 lg:left-107.5 lg:w-440.25">
+                  <Image
+                    src={service.image}
+                    alt=""
+                    width={441}
+                    height={86}
+                    unoptimized
+                    className="aspect-441/86 h-auto w-full object-cover grayscale-[35%] transition duration-700 ease-out group-hover:scale-110 group-hover:grayscale-0"
+                  />
+                </span>
 
-                <span className="flex flex-col gap-2 lg:top-48 lg:left-586.5 lg:gap-0">
+                <span className="flex flex-col gap-2 transition-transform duration-500 ease-out group-hover:translate-x-3 lg:top-48 lg:left-586.5 lg:gap-0">
                   <span className="text-xl leading-none font-medium tracking-[-0.01em] uppercase lg:text-[length:calc(var(--u)*28)]">
                     {service.title}
                   </span>
@@ -82,7 +90,7 @@ export function ServicesSection() {
                 <ArrowUpRight
                   aria-hidden
                   strokeWidth={2}
-                  className="size-6 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 lg:top-58 lg:left-1217.5 lg:size-33"
+                  className="size-6 transition duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:rotate-45 group-hover:text-accent-red lg:top-58 lg:left-1217.5 lg:size-33"
                 />
               </Link>
             </Reveal>

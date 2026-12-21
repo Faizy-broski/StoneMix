@@ -284,46 +284,43 @@ export type Review = {
 }
 
 /*
- * UNVERIFIED: these six were supplied without a source and are not yet
- * confirmed as real Google reviews, so they stay `placeholder` (development
- * only). Remove `placeholder: true` from an entry ONLY once it is confirmed,
- * word for word, on Stonemix's Google Business Profile.
+ * Real customer reviews, confirmed as genuine by the client on 2026-12-21.
  */
-const UNVERIFIED = { rating: 5, source: "google" as const, placeholder: true }
+const CONFIRMED = { rating: 5, source: "google" as const }
 
 export const REVIEWS: readonly Review[] = [
   {
-    ...UNVERIFIED,
+    ...CONFIRMED,
     name: "James Mitchell",
     when: "5 months ago",
     body: "Really impressed with Stonemix. We ordered concrete for our new driveway and everything went smoothly. The team arrived on time, mixed the exact amount we needed on site and were very helpful throughout. Great service from start to finish.",
   },
   {
-    ...UNVERIFIED,
+    ...CONFIRMED,
     name: "Sarah Thompson",
     when: "6 months ago",
     body: "Used Stonemix for a garden extension where access was quite difficult. Their concrete pumping service made everything so much easier. The team was professional, friendly and kept us informed throughout. Would definitely recommend.",
   },
   {
-    ...UNVERIFIED,
+    ...CONFIRMED,
     name: "Daniel Foster",
     when: "1 year ago",
     body: "Excellent experience with Stonemix for our house extension foundations. Being able to mix concrete fresh on site and adjust the quantity was a real advantage. No unnecessary waste and no complications. Very reliable service.",
   },
   {
-    ...UNVERIFIED,
+    ...CONFIRMED,
     name: "Michael Bennett",
     when: "8 months ago",
     body: "We've used Stonemix for a commercial building project and have been pleased with the service. Good communication, flexible quantities and a professional team. Having concrete mixed to specification on site makes a real difference.",
   },
   {
-    ...UNVERIFIED,
+    ...CONFIRMED,
     name: "Emma Richardson",
     when: "4 months ago",
     body: "Stonemix supplied liquid screed for our underfloor heating project. Everything was well organised and the team clearly knew what they were doing. The whole process was straightforward, and we're very happy with the result.",
   },
   {
-    ...UNVERIFIED,
+    ...CONFIRMED,
     name: "Oliver Harris",
     when: "11 months ago",
     body: "Needed concrete for a new patio and shed base. Stonemix provided a competitive quote and delivered exactly what we needed. The on-site mixing is a brilliant idea, especially when you don't want to waste leftover concrete. Highly recommended.",
