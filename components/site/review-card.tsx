@@ -11,7 +11,7 @@ const AVATAR = ["#5e35b1", "#004d40", "#455a64", "#ef6c00", "#3949ab", "#c2185b"
 const avatarColour = (name: string) =>
   AVATAR[[...name].reduce((sum, c) => sum + c.charCodeAt(0), 0) % AVATAR.length]
 
-export function ReviewCard({ review }: { review: Review }) {
+export function ReviewCard({ review, duplicate }: { review: Review; duplicate?: boolean }) {
   const [expanded, setExpanded] = useState(false)
   const [clamped, setClamped] = useState(false)
   const text = useRef<HTMLParagraphElement>(null)
@@ -66,8 +66,9 @@ export function ReviewCard({ review }: { review: Review }) {
         <button
           type="button"
           aria-expanded={expanded}
+          tabIndex={duplicate ? -1 : undefined}
           onClick={() => setExpanded((v) => !v)}
-          className="mt-3 self-start text-[15px] text-[#6b6b6b] transition-colors hover:text-black"
+          className="mt-3 cursor-pointer self-start text-[15px] font-medium text-[#1a73e8] transition-colors hover:text-black hover:underline"
         >
           {expanded ? "Hide" : "Read more"}
         </button>

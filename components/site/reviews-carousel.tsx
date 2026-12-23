@@ -64,11 +64,12 @@ export function ReviewsCarousel({ reviews }: { reviews: readonly Review[] }) {
         {[...reviews, ...reviews].map((review, i) => (
           <li
             key={i}
+            // The loop often rests on the second copy, so it must stay clickable:
+            // hidden from screen readers and the tab order, but not inert.
             aria-hidden={i >= reviews.length || undefined}
-            inert={i >= reviews.length || undefined}
             className="w-[85%] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] xl:w-[calc((100%-2rem)/3)]"
           >
-            <ReviewCard review={review} />
+            <ReviewCard review={review} duplicate={i >= reviews.length} />
           </li>
         ))}
       </ul>

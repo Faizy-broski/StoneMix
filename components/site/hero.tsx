@@ -1,8 +1,11 @@
+import { Phone } from "lucide-react"
+
 import { Reveal, RevealLines } from "@/components/motion/reveal"
 import { Typewriter } from "@/components/motion/text-effects"
-import { ASSETS } from "@/lib/site"
+import { ASSETS, CONTACT } from "@/lib/site"
 import { BookingForm } from "./booking-form"
 import { CtaLink } from "./cta-link"
+import { WhatsAppIcon } from "./social-icons"
 
 /*
  * Desktop (lg) positions are the coordinates of the 1440 × 800 design frame.
@@ -78,6 +81,29 @@ export function Hero() {
           >
             Explore Stonemix
           </CtaLink>
+        </Reveal>
+
+        <Reveal
+          from="left"
+          delay={0.8}
+          className="mt-3 flex flex-wrap gap-2.5 lg:top-678 lg:left-102 lg:gap-12"
+        >
+          <a
+            href={CONTACT.phoneHref}
+            className="inline-flex h-12 items-center gap-3 rounded-sm bg-accent-red px-5 text-sm font-semibold text-white transition-colors hover:bg-[#c9301f] lg:h-49 lg:gap-10 lg:px-20 lg:text-[length:max(13px,calc(var(--u)*15))]"
+          >
+            <Phone aria-hidden className="size-4 fill-current stroke-none" />
+            Call {CONTACT.phone}
+          </a>
+          <a
+            href={CONTACT.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-12 items-center gap-3 rounded-sm border border-white/40 bg-white/10 px-5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white/15 lg:h-49 lg:gap-10 lg:px-20 lg:text-[length:max(13px,calc(var(--u)*15))]"
+          >
+            <WhatsAppIcon className="size-5 text-[#25D366]" />
+            WhatsApp us
+          </a>
         </Reveal>
 
         <Reveal from="right" delay={0.3} className="mt-10 lg:top-193 lg:left-859 lg:w-491">

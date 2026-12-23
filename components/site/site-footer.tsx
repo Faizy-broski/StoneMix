@@ -164,7 +164,7 @@ export function SiteFooter() {
             </Reveal>
           </div>
 
-          <Reveal from="up" className="mt-14 flex flex-col gap-x-8 gap-y-2 border-t border-white/25 pt-5 sm:flex-wrap text-[10px] tracking-[0.08em] uppercase sm:flex-row sm:justify-between lg:mt-90 lg:pt-22 lg:text-[length:max(9px,calc(var(--u)*11))]">
+          <Reveal from="up" className="relative z-10 mt-14 flex flex-col gap-x-8 gap-y-2 border-t border-white/25 pt-5 sm:flex-wrap text-[10px] tracking-[0.08em] uppercase sm:flex-row sm:justify-between lg:mt-90 lg:pt-22 lg:text-[length:max(9px,calc(var(--u)*11))]">
             <p>Concrete supply &amp; pumping</p>
             <p>Built from the ground up</p>
             <p className="normal-case tracking-normal">
@@ -194,7 +194,7 @@ export function SiteFooter() {
           from="up"
           distance={200}
           duration={1.4}
-          className="mt-6 -mb-[0.28em] flex justify-center text-[22vw] leading-[0.9] font-extrabold tracking-[-0.02em] whitespace-nowrap text-cream uppercase lg:mt-20 lg:text-[length:calc(var(--u)*300)]"
+          className="pointer-events-none mt-6 -mb-[0.28em] flex justify-center text-[22vw] leading-[0.9] font-extrabold tracking-[-0.02em] whitespace-nowrap text-cream uppercase lg:mt-20 lg:text-[length:calc(var(--u)*300)]"
         >
           Stonemix
         </Reveal>
