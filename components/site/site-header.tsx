@@ -2,12 +2,10 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ChevronDown, MapPin, Phone } from "lucide-react"
 
-import { AREA_TIERS, AREAS, ASSETS, CONTACT, NAV_LINKS, SERVICES } from "@/lib/site"
+import { AREAS, ASSETS, CONTACT, NAV_LINKS, SERVICES } from "@/lib/site"
 import { CtaLink } from "./cta-link"
 import { MobileMenu } from "./mobile-menu"
 import { WhatsAppIcon } from "./social-icons"
-
-const TIERS = [1, 2, 3] as const
 
 const navLabel =
   "inline-flex items-center gap-6 py-20 text-[length:max(11px,calc(var(--u)*12))] leading-none font-medium tracking-[0.01em] text-ink uppercase transition-colors hover:text-accent-red group-hover:text-accent-red"
@@ -96,25 +94,16 @@ export function SiteHeader() {
                   </Link>
                   <div className={`${panel} inset-x-0`}>
                     <div className={card}>
-                      <div className="grid grid-cols-3 gap-24">
-                        {TIERS.map((tier) => (
-                          <div key={tier}>
-                            <p className="px-14 pb-8 text-[length:max(11px,calc(var(--u)*11))] font-semibold tracking-[0.08em] text-accent-red uppercase">
-                              {AREA_TIERS[tier]}
-                            </p>
-                            <ul className="grid grid-cols-2">
-                              {AREAS.filter((a) => a.tier === tier).map((a) => (
-                                <li key={a.slug}>
-                                  <Link href={`/areas/${a.slug}`} className={`${subLink} flex items-center gap-8 py-8`}>
-                                    <MapPin aria-hidden className="size-13 shrink-0 text-accent-red" />
-                                    {a.name}
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
+                      <ul className="grid grid-cols-5">
+                        {AREAS.map((a) => (
+                          <li key={a.slug}>
+                            <Link href={`/areas/${a.slug}`} className={`${subLink} flex items-center gap-8 py-8`}>
+                              <MapPin aria-hidden className="size-13 shrink-0 text-accent-red" />
+                              {a.name}
+                            </Link>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                       <Link href="/areas" className={allLink}>
                         All areas we cover <ArrowRight aria-hidden className="size-14" />
                       </Link>
